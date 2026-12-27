@@ -40,7 +40,12 @@ function update_core(){
 	if [ -e "/usr/share/UnblockNeteaseMusic/ca.crt" ] && [ -e "/usr/share/UnblockNeteaseMusic/server.crt" ] && [ -e "/usr/share/UnblockNeteaseMusic/server.key" ] ; then
 		rm -f /tmp/unblockneteasemusic/core/server-enhanced/ca.crt /tmp/unblockneteasemusic/core/server-enhanced/server.crt /tmp/unblockneteasemusic/core/server-enhanced/server.key
 	fi
+	# 本地安装的是 webpack 预编译产物（只依赖 node 内置模块）；enhanced 分支提供的是
+	# 源码版 app.js，需要 pino 等 npm 包，设备上没有 node_modules 会直接启动失败。
+	# 因此更新前备份 app.js，更新后还原。
+	[ -e "/usr/share/UnblockNeteaseMusic/app.js" ] && cp -f "/usr/share/UnblockNeteaseMusic/app.js" "/tmp/unblockneteasemusic/app.js.bak"
 	cp -a /tmp/unblockneteasemusic/core/server-enhanced/* "/usr/share/UnblockNeteaseMusic/"
+	[ -e "/tmp/unblockneteasemusic/app.js.bak" ] && cp -f "/tmp/unblockneteasemusic/app.js.bak" "/usr/share/UnblockNeteaseMusic/app.js"
 	rm -rf "/tmp/unblockneteasemusic" >/dev/null 2>&1
 
 	if [ ! -e "/usr/share/UnblockNeteaseMusic/app.js" ]; then
