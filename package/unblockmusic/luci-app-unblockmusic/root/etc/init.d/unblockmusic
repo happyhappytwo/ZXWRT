@@ -227,6 +227,10 @@ start()
         if [ $LOCAL_VIP -eq 1 ]; then
             export ENABLE_LOCAL_VIP=true
         fi
+        # bundle 默认从 __dirname/../ 找证书，即 /usr/share/server.{crt,key}，与安装位置不符，
+        # 缺文件会在 readFileSync 时直接崩溃，这里用环境变量指到实际路径
+        export SIGN_KEY=/usr/share/UnblockNeteaseMusic/server.key
+        export SIGN_CERT=/usr/share/UnblockNeteaseMusic/server.crt
         node /usr/share/UnblockNeteaseMusic/app.js -p 5200 $musictype >>/tmp/unblockmusic.log 2>&1 &
         node /usr/share/UnblockNeteaseMusic/app.js -e https://music.163.com -p 5203:5201 $musictype >>/tmp/unblockmusic.log 2>&1 &
         add_cron

@@ -2,7 +2,7 @@ include $(TOPDIR)/rules.mk
 
 PKG_NAME:=UnblockNeteaseMusic
 PKG_VERSION:=0.30.0
-PKG_RELEASE:=2
+PKG_RELEASE:=3
 
 PKG_SOURCE:=$(PKG_NAME)-$(PKG_VERSION).tar.gz
 PKG_SOURCE_URL:=https://codeload.github.com/UnblockNeteaseMusic/server/tar.gz/v${PKG_VERSION}?
@@ -45,6 +45,8 @@ endef
 define Package/$(PKG_NAME)/install
 	$(INSTALL_DIR) $(1)/usr/share/$(PKG_NAME)
 	$(INSTALL_BIN) $(PKG_BUILD_DIR)/precompiled/app.js $(1)/usr/share/$(PKG_NAME)/app.js
+	$(INSTALL_DATA) $(PKG_BUILD_DIR)/ca.crt $(PKG_BUILD_DIR)/server.crt \
+		$(PKG_BUILD_DIR)/server.key $(1)/usr/share/$(PKG_NAME)/
 	$(INSTALL_DATA) $(PKG_BUILD_DIR)/core_ver $(1)/usr/share/$(PKG_NAME)/core_ver
 endef
 
